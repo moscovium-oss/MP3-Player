@@ -18,7 +18,17 @@
             "top": 0,
             "left": 300,
             "attrs": {}
-        }
+        },
+        {
+            "type": "wokwi-pushbutton",
+            "id": "btnDown",
+            "top": 350,
+            "left": 300,
+            "attrs": {
+                "color": "blue",
+                "label": "DOWN"
+    }
+}
     ],
     "connections": [
     ["display:VCC", "esp:3V3", "red", []],
@@ -26,6 +36,8 @@
     ["display:SCK", "esp:12", "green", []],
     ["display:MOSI", "esp:11", "blue", []],
     ["display:D/C", "esp:9", "orange", []],
-    ["display:CS", "esp:8", "purple", []]],
+    ["display:CS", "esp:8", "purple", []], 
+    ["btnDown:1.l", "esp:4", "green", []],
+    ["btnDown:2.l", "esp:GND.1", "black", []]],
     "dependencies": {}
 }

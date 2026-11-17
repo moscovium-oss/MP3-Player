@@ -8,11 +8,49 @@
 #define TFT_RST -1
 #define TFT_MOSI 11
 #define TFT_SCK 12
+#define BTN_DOWN 4
 
 // Create the display object
 Adafruit_ILI9341 tft = Adafruit_ILI9341(
     TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 
+int selectedMenuItem{0};
+
+void drawMenuOptions()
+{
+  // When drawing text with the default built-in font, this makes the library overwrite the previous text's pixels with the background color
+  tft.setTextColor(ILI9341_WHITE, tft.color565(15, 30, 60));
+  // Menu options
+  tft.setCursor(40, 110);
+  if (selectedMenuItem == 0)
+  {
+    tft.println("> Music");
+  }
+  else
+  {
+    tft.println("  Music");
+  }
+
+  tft.setCursor(40, 150);
+  if (selectedMenuItem == 1)
+  {
+    tft.println("> Settings");
+  }
+  else
+  {
+    tft.println("  Settings");
+  }
+
+  tft.setCursor(40, 190);
+  if (selectedMenuItem == 2)
+  {
+    tft.println("> Clock");
+  }
+  else
+  {
+    tft.println("  Clock");
+  }
+}
 void drawHomeScreen()
 {
   // Dark blue background
@@ -26,21 +64,14 @@ void drawHomeScreen()
 
   // Separator
   tft.drawFastHLine(20, 65, 200, ILI9341_CYAN);
-
-  // Menu options
-  tft.setCursor(40, 110);
-  tft.println("> Music");
-
-  tft.setCursor(40, 150);
-  tft.println("  Settings");
-
-  tft.setCursor(40, 190);
-  tft.println("  Clock");
+  drawMenuOptions();
 }
 
 void setup()
 {
   Serial.begin(115200);
+
+  pinMode(BTN_DOWN, INPUT_PULLUP);
 
   tft.begin();
   tft.setRotation(0);
@@ -54,5 +85,11 @@ void setup()
 
 void loop()
 {
-  // Nothing to repeat yet
+  delay(2000);
+  selectedMenuItem++;
+  if (selectedMenuItem > 2)
+  {
+    selectedMenuItem = 0;
+  }
+  drawMenuOptions();
 }
