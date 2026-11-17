@@ -13,29 +13,43 @@
 Adafruit_ILI9341 tft = Adafruit_ILI9341(
     TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 
+void drawHomeScreen()
+{
+  // Dark blue background
+  tft.fillScreen(tft.color565(15, 30, 60));
+
+  // Title
+  tft.setTextColor(ILI9341_WHITE);
+  tft.setTextSize(2);
+  tft.setCursor(30, 30);
+  tft.println("PORTABLE MP3");
+
+  // Separator
+  tft.drawFastHLine(20, 65, 200, ILI9341_CYAN);
+
+  // Menu options
+  tft.setCursor(40, 110);
+  tft.println("> Music");
+
+  tft.setCursor(40, 150);
+  tft.println("  Settings");
+
+  tft.setCursor(40, 190);
+  tft.println("  Clock");
+}
+
 void setup()
 {
   Serial.begin(115200);
-  Serial.println("Initializing display...");
 
   tft.begin();
   tft.setRotation(0);
+  Serial.printf("Display width: %d\n", tft.width());
+  Serial.printf("Display height: %d\n", tft.height());
 
-  // Set background
-  tft.fillScreen(ILI9341_BLACK);
+  drawHomeScreen();
 
-  // Set text properties
-  tft.setTextColor(ILI9341_WHITE);
-  tft.setTextSize(2);
-
-  // Draw text
-  tft.setCursor(20, 100);
-  tft.println("PORTABLE MP3");
-
-  tft.setCursor(20, 130);
-  tft.println("PLAYER");
-
-  Serial.println("Display ready!");
+  Serial.println("Home screen initialized!");
 }
 
 void loop()
