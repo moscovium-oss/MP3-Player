@@ -1,0 +1,31 @@
+{
+    "version": 1,
+    "author": "Portable MP3 Player",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-s3-devkitc-1",
+            "id": "esp",
+            "top": 0,
+            "left": 0,
+            "attrs": {
+                "serialInterface": "USB_SERIAL_JTAG"
+            }
+        },
+        {
+            "type": "wokwi-ili9341",
+            "id": "display",
+            "top": 0,
+            "left": 300,
+            "attrs": {}
+        }
+    ],
+    "connections": [
+    ["display:VCC", "esp:3V3", "red", []],
+    ["display:GND", "esp:GND.1", "black", []],
+    ["display:SCK", "esp:12", "green", []],
+    ["display:MOSI", "esp:11", "blue", []],
+    ["display:D/C", "esp:9", "orange", []],
+    ["display:CS", "esp:8", "purple", []]],
+    "dependencies": {}
+}
