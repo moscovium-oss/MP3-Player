@@ -58,13 +58,16 @@ Bridging the jumper connects the pin to the USB-powered supply rail, though the 
 
 ### Resolution status
 The cause of the problem was confirmed via talking to the customer support of the manufacturer. 
+*Addendum - 12/25/26:*
+
+*Succesfully managed to mitigate the issue via new hardware and resources. See Dec 25 note for more details.*
 
 ### Technical Skills Demonstrated
 - Digital Multimeter operation
 - DC voltage measurement
 - Hardware troubleshooting
 - Microcontroller power distribution
-- Electrical fault isolation\
+- Electrical fault isolation
 - Manufacturer technical support communication
 
 ### Supporting Images
@@ -105,3 +108,42 @@ The cause of the problem was confirmed via talking to the customer support of th
 - Review current firmware implementation.
 - Document hardware and software architecture.
 - Continue firmware development and testing.
+
+## December 25, 2026 - Hardware testing
+
+### Objectives
+- Test new hardware that just came in.
+- Connect the display to the ESP32 to see if it can communicate and supply voltage now.
+### Accomplishments
+
+- Multimeter showed ~5.25V unloaded on the 5V USB-A breakout. The voltage from the multimeter keeps jumping from a range of 5.2 to 5.25, which is unusually high.
+- Previous multimeter reading was for an outlet splitter that I have, measured 5.008V on a USB-A port on my PC, I'll be using this from now on.
+- Connected TFT display with ESP32 using jumper wires and succesfully verified that the display worked by showing a blank blue screen.
+
+### Next steps
+
+- Physical button integration and menu display graphics.
+
+### Supporting images
+![TFT display success](/assets/photos/dec25-tft-display-success.jpg)
+Display working using the following connections:
+
+| ILI9341 Pin | Connection |
+|-------------|------------|
+| VCC         | Breadboard positive rail (5V) |
+| GND         | Breadboard negative rail |
+| CS          | ESP32 GPIO 8 |
+| RESET       | ESP32 GPIO 10 |
+| DC          | ESP32 GPIO 9 |
+| SDI (MOSI)  | ESP32 GPIO 11 |
+| SCK         | ESP32 GPIO 12 |
+| LED         | ESP32 3V3 |
+
+Additional power supported by these connections:
+
+| USB-A Breakout | Breadboard |
+|----------------|------------|
+| V (5V)         | Positive (+) rail |
+| G (GND)        | Negative (-) rail |
+| D-             | Not connected |
+| D+             | Not connected |
