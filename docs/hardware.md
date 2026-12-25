@@ -13,7 +13,7 @@ The project will initially be developed using a solderless breadboard before tra
 | ESP32-S3 DevKitC-1 | Primary microcontroller | Owned |
 | ES8388 Audio Codec Module | Audio conversion and output | Ordered |
 | ILI9341 TFT Display | Graphical user interface | Owned |
-| SanDisk Ultra 32 GB microSD Card | Local music storage | Ordered |
+| SanDisk Ultra 32 GB microSD Card | Local music storage | Owned |
 | 6×6×5 mm Tactile Buttons | Physical user input | Owned |
 | Resistor Assortment (1 Ω–1 MΩ) | Circuit design and prototyping | Owned |
 
@@ -25,9 +25,9 @@ The project will initially be developed using a solderless breadboard before tra
 | Male-to-Male Jumper Wires | Breadboard connections | Owned |
 | Male-to-Female Jumper Wires | Peripheral connections | Owned |
 | Female-to-Female Jumper Wires | Module interconnections | Owned |
-| 54-piece Double-sided Perfboard Kit | Soldered circuit assembly | Ordered |
-| 22 AWG Solid-core Wire Assortment | Custom circuit wiring | Ordered |
-| USB-A Male to 4-pin Terminal Adapter | USB power and signal access | Ordered |
+| 54-piece Double-sided Perfboard Kit | Soldered circuit assembly | Owned |
+| 22 AWG Solid-core Wire Assortment | Custom circuit wiring | Owned |
+| USB-A Male to 4-pin Terminal Adapter | USB power and signal access | Owned |
 
 ## 3. Assembly Equipment
 
