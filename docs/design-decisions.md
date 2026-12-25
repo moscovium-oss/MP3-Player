@@ -153,3 +153,5 @@ The following decisions remain open:
 - microSD communication interface
 - Enclosure design
 - Final physical dimensions
+- Wifi file transfer
+- Wireless communication (takes advantage of the wifi built into this thing)
