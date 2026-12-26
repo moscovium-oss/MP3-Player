@@ -42,16 +42,6 @@ void drawMenuOptions()
   {
     tft.println("  Settings");
   }
-
-  tft.setCursor(40, 190);
-  if (selectedMenuItem == 2)
-  {
-    tft.println("> Clock");
-  }
-  else
-  {
-    tft.println("  Clock");
-  }
 }
 void drawHomeScreen()
 {
@@ -93,13 +83,13 @@ void loop()
     Serial.println("Button press detected!"); // Remove after debug
     selectedMenuItem++;
     Serial.printf("Selected menu item: %d\n", selectedMenuItem); // Remove after debug
-    if (selectedMenuItem > 2)
+    if (selectedMenuItem > 1)
     {
       selectedMenuItem = 0;
     }
     else if (selectedMenuItem < 0)
     {
-      selectedMenuItem = 2;
+      selectedMenuItem = 1;
     }
     drawMenuOptions();
   }
