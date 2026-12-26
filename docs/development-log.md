@@ -58,6 +58,7 @@ Bridging the jumper connects the pin to the USB-powered supply rail, though the 
 
 ### Resolution status
 The cause of the problem was confirmed via talking to the customer support of the manufacturer. 
+
 *Addendum - 12/25/26:*
 
 *Succesfully managed to mitigate the issue via new hardware and resources. See Dec 25 note for more details.*
@@ -124,7 +125,7 @@ The cause of the problem was confirmed via talking to the customer support of th
 
 - Physical button integration and menu display graphics.
 
-### Supporting images
+### Supporting Images
 ![TFT display success](/assets/photos/dec25-tft-display-success.jpg)
 Display working using the following connections:
 
@@ -147,3 +148,17 @@ Additional power supported by these connections:
 | G (GND)        | Negative (-) rail |
 | D-             | Not connected |
 | D+             | Not connected |
+
+## December 25, 2026 - Button and menu implemenation
+
+### Accomplishments
+- Succesfully implemented down, up and select buttons.
+- Tested and verified using extra lines and test objects in the menu screen.
+- Read voltage with load for recording. Multimeter reads 4.913V with load from GND to (+) Power Rail on the breadboard.
+- Load includes 3 buttons, ILI9341 display, and ESP32.
+### Next steps
+- Implement full menu navigation.
+- Implement "Back" button.
+### Supporting Images
+![Dec 25 Prototype](/assets/photos/dec25-ili9341-esp32-button-load.jpg)
+*December 25, 2026 Prototype*
