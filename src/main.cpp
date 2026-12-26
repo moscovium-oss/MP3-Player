@@ -9,13 +9,17 @@
 #define TFT_MOSI 11
 #define TFT_SCK 12
 #define BTN_DOWN 4
+#define BTN_UP 5
+#define BTN_SELECT 6
 
 // Create the display object
 Adafruit_ILI9341 tft = Adafruit_ILI9341(
     TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 
 // Button variables
-int previousButtonState{HIGH};
+int previousButtonStateDown{HIGH};
+int previousButtonStateUp{HIGH};
+int previousButtonStateSelect{HIGH};
 int selectedMenuItem{0};
 
 void drawMenuOptions()
@@ -24,6 +28,7 @@ void drawMenuOptions()
   tft.setTextColor(ILI9341_WHITE, tft.color565(15, 30, 60));
   // Menu options
   tft.setCursor(40, 110);
+  // First menu item
   if (selectedMenuItem == 0)
   {
     tft.println("> Music");
@@ -32,7 +37,7 @@ void drawMenuOptions()
   {
     tft.println("  Music");
   }
-
+  // Second menu item
   tft.setCursor(40, 150);
   if (selectedMenuItem == 1)
   {
@@ -41,6 +46,16 @@ void drawMenuOptions()
   else
   {
     tft.println("  Settings");
+  }
+  // Testing menu item
+  tft.setCursor(40, 190);
+  if (selectedMenuItem == 2)
+  {
+    tft.println("> Test");
+  }
+  else
+  {
+    tft.println("  Test");
   }
 }
 void drawHomeScreen()
@@ -64,6 +79,8 @@ void setup()
   Serial.begin(115200);
 
   pinMode(BTN_DOWN, INPUT_PULLUP);
+  pinMode(BTN_UP, INPUT_PULLUP);
+  pinMode(BTN_SELECT, INPUT_PULLUP);
 
   tft.begin();
   tft.setRotation(0);
@@ -77,21 +94,37 @@ void setup()
 
 void loop()
 {
-  int currentButtonState = digitalRead(BTN_DOWN);
-  if (previousButtonState == HIGH && currentButtonState == LOW)
+  int currentButtonStateDown = digitalRead(BTN_DOWN);
+  if (previousButtonStateDown == HIGH && currentButtonStateDown == LOW)
   {
     Serial.println("Button press detected!"); // Remove after debug
     selectedMenuItem++;
     Serial.printf("Selected menu item: %d\n", selectedMenuItem); // Remove after debug
-    if (selectedMenuItem > 1)
+    if (selectedMenuItem > 2)
     {
       selectedMenuItem = 0;
     }
-    else if (selectedMenuItem < 0)
+    drawMenuOptions();
+  }
+  previousButtonStateDown = currentButtonStateDown;
+
+  int currentButtonStateUp = digitalRead(BTN_UP);
+  if (previousButtonStateUp == HIGH && currentButtonStateUp == LOW)
+  {
+    Serial.println("Button press detected!");
+    selectedMenuItem--;
+    if (selectedMenuItem < 0)
     {
-      selectedMenuItem = 1;
+      selectedMenuItem = 2;
     }
     drawMenuOptions();
   }
-  previousButtonState = currentButtonState;
+  previousButtonStateUp = currentButtonStateUp;
+
+  int currentButtonStateSelect = digitalRead(BTN_SELECT);
+  if (previousButtonStateSelect == HIGH && currentButtonStateSelect == LOW)
+  {
+    Serial.printf("Selected menu item: %d\n",selectedMenuItem);
+  }
+  previousButtonStateSelect = currentButtonStateSelect;
 }
