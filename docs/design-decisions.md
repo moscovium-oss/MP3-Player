@@ -155,3 +155,12 @@ The following decisions remain open:
 - Final physical dimensions
 - Wifi file transfer
 - Wireless communication (takes advantage of the wifi built into this thing)
+### Reset Cursor on Back (Proposed)
+
+- Add a configurable navigation preference.
+- Enabled: Reset the selection to the first item when returning
+  to a parent menu.
+- Disabled: Restore the parent's previously selected item.
+- Default behavior: Disabled.
+- Requires per-screen selection storage or a navigation stack.
+- Status: Proposed, not implemented.
