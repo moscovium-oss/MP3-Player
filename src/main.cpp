@@ -5,7 +5,7 @@
 // ESP32-S3 display pin assignments
 #define TFT_CS 8
 #define TFT_DC 9
-#define TFT_RST -1
+#define TFT_RST 10
 #define TFT_MOSI 11
 #define TFT_SCK 12
 #define BTN_DOWN 4
@@ -14,6 +14,8 @@
 Adafruit_ILI9341 tft = Adafruit_ILI9341(
     TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 
+// Button variables
+int previousButtonState{HIGH};
 int selectedMenuItem{0};
 
 void drawMenuOptions()
@@ -85,11 +87,21 @@ void setup()
 
 void loop()
 {
-  delay(2000);
-  selectedMenuItem++;
-  if (selectedMenuItem > 2)
+  int currentButtonState = digitalRead(BTN_DOWN);
+  if (previousButtonState == HIGH && currentButtonState == LOW)
   {
-    selectedMenuItem = 0;
+    Serial.println("Button press detected!"); // Remove after debug
+    selectedMenuItem++;
+    Serial.printf("Selected menu item: %d\n", selectedMenuItem); // Remove after debug
+    if (selectedMenuItem > 2)
+    {
+      selectedMenuItem = 0;
+    }
+    else if (selectedMenuItem < 0)
+    {
+      selectedMenuItem = 2;
+    }
+    drawMenuOptions();
   }
-  drawMenuOptions();
+  previousButtonState = currentButtonState;
 }
