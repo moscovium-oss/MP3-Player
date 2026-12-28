@@ -36,8 +36,7 @@ int selectedMenuItem{0};
 const char *homeOptions[] =
     {
         "Music",
-        "Settings",
-        "Test"};
+        "Settings"};
 
 // Music options array
 const char *musicOptions[] =
@@ -86,42 +85,7 @@ void drawMenuOptions(const char *options[], int optionCount)
   }
 }
 
-// Draw the home screen.
-void drawHomeScreen()
-{
-  drawScreenTemplate("PORTABLE MP3");
-  drawMenuOptions(homeOptions, 3);
-}
-
-// Draw the music screen.
-void drawMusicScreen()
-{
-  drawScreenTemplate("MUSIC");
-  drawMenuOptions(musicOptions, 3);
-}
-// Draw the settings screen.
-void drawSettingsScreen()
-{
-  drawScreenTemplate("SETTINGS");
-  drawMenuOptions(settingsOptions, 4);
-}
-// Draw the current menu options. (helper function)
-void drawCurrentMenuOptions()
-{
-  if (currentScreen == Screen::HOME)
-  {
-    drawMenuOptions(homeOptions, 3);
-  }
-  else if (currentScreen == Screen::MUSIC)
-  {
-    drawMenuOptions(musicOptions, 3);
-  }
-  else if (currentScreen == Screen::SETTINGS)
-  {
-    drawMenuOptions(settingsOptions, 4);
-  }
-}
-
+// Get the number of current options depending on the array needed. Not hardcoded, so the menu options will always "update" when we update the original array
 int getCurrentOptionCount()
 {
   if (currentScreen == Screen::HOME)
@@ -141,11 +105,49 @@ int getCurrentOptionCount()
     return 0;
   }
 }
+
+// Draw the home screen.
+void drawHomeScreen()
+{
+  drawScreenTemplate("PORTABLE MP3");
+  drawMenuOptions(homeOptions, getCurrentOptionCount());
+}
+
+// Draw the music screen.
+void drawMusicScreen()
+{
+  drawScreenTemplate("MUSIC");
+  drawMenuOptions(musicOptions, getCurrentOptionCount());
+}
+// Draw the settings screen.
+void drawSettingsScreen()
+{
+  drawScreenTemplate("SETTINGS");
+  drawMenuOptions(settingsOptions, getCurrentOptionCount());
+}
+// Draw the current menu options. (helper function)
+void drawCurrentMenuOptions()
+{
+  if (currentScreen == Screen::HOME)
+  {
+    drawMenuOptions(homeOptions, getCurrentOptionCount());
+  }
+  else if (currentScreen == Screen::MUSIC)
+  {
+    drawMenuOptions(musicOptions, getCurrentOptionCount());
+  }
+  else if (currentScreen == Screen::SETTINGS)
+  {
+    drawMenuOptions(settingsOptions, getCurrentOptionCount());
+  }
+}
+
+
 void setup()
 {
   Serial.begin(115200);
 
-  // Define behavior of the buttons
+  // Define behavior of the buttons. This allows the system to actually recognize what the button is doing
   pinMode(BTN_DOWN, INPUT_PULLUP);
   pinMode(BTN_UP, INPUT_PULLUP);
   pinMode(BTN_SELECT, INPUT_PULLUP);
