@@ -44,3 +44,26 @@ This document contains potential features and experimental concepts for future d
 - Battery charging status indicator
 - Custom PCB
 - Custom enclosure
+
+### Reset Cursor on Back (Proposed)
+
+- Add a configurable navigation preference.
+- Enabled: Reset the selection to the first item when returning
+  to a parent menu.
+- Disabled: Restore the parent's previously selected item.
+- Default behavior: Disabled.
+- Requires per-screen selection storage or a navigation stack.
+- Status: Proposed, not implemented.
+
+### Custom Font Selection (Proposed)
+
+- Allow users to change the display font through the Settings menu.
+- Potential font options:
+  - Default
+  - Pixel/Retro
+  - Monospace
+  - Modern
+- Apply the selected font throughout the user interface.
+- Save the selected font across device restarts.
+- Account for different character sizes, spacing, and text alignment.
+- Status: Proposed, not implemented.
