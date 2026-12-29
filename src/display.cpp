@@ -2,14 +2,16 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ILI9341.h>
 #include "config.hpp"
+#include <SPI.h>
 
 // Create the display object
 static Adafruit_ILI9341 tft = Adafruit_ILI9341(
-    TFT_CS, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
+    TFT_CS, TFT_DC, TFT_RST);
 
 void initializeDisplay()
 {
-  tft.begin();
+  SPI.begin(TFT_SCK, -1, TFT_MOSI, TFT_CS);
+  tft.begin(10000000);
   tft.setRotation(0);
   Serial.printf("Display width: %d\n", tft.width());
   Serial.printf("Display height: %d\n", tft.height());
